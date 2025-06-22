@@ -1,0 +1,578 @@
+/* src/App.css */
+
+/*
+  CSS Değişkenleri (Varsayılan: Aydınlık Mod)
+  Bu kısım dosyanın en üstünde olmalıdır.
+*/
+:root {
+  --background-color: #f4f7f6; /* Açık gri arkaplan */
+  --text-color: #333; /* Koyu gri metin */
+  --primary-color: #007bff; /* Mavi vurgu rengi */
+  --secondary-color: #6c757d; /* Gri ikincil renk */
+  --card-background: #ffffff; /* Beyaz kart arkaplanı */
+  --border-color: #e0e0e0; /* Açık gri kenarlık */
+  --box-shadow-color: rgba(0, 0, 0, 0.1); /* Hafif gölge */
+  --input-background: #ffffff;
+  --input-border: #ccc;
+  --button-hover-primary: #0056b3; /* Primary buton hover rengi */
+  --button-hover-secondary: #5a6268; /* Secondary buton hover rengi */
+  --button-hover-danger: #c82333; /* Danger buton hover rengi */
+  --button-hover-success: #218838; /* Success buton hover rengi */
+  --link-hover-color: #0056b3;
+}
+
+/*
+  Karanlık Mod için CSS Değişkenleri
+  body.dark-mode sınıfı uygulandığında bu değişkenler geçersiz kılınır.
+*/
+body.dark-mode {
+  --background-color: #2c3e50; /* Koyu gri/mavi arkaplan */
+  --text-color: #ecf0f1; /* Açık gri/beyaz metin */
+  --primary-color: #3498db; /* Açık mavi vurgu rengi */
+  --secondary-color: #95a5a6; /* Gri ikincil renk */
+  --card-background: #34495e; /* Koyu gri/mavi kart arkaplanı */
+  --border-color: #446077; /* Koyu gri kenarlık */
+  --box-shadow-color: rgba(0, 0, 0, 0.3); /* Daha belirgin gölge */
+  --input-background: #4a637a;
+  --input-border: #6a829a;
+  --button-hover-primary: #2980b9;
+  --button-hover-secondary: #7f8c8d;
+  --button-hover-danger: #a93226;
+  --button-hover-success: #27ae60;
+  --link-hover-color: #2980b9;
+}
+
+
+/* Genel CSS Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root { /* html, body ve #root tam ekranı kaplasın */
+  min-height: 100vh;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  background-color: var(--background-color); /* ARKA PLAN BURADAN GELECEK */
+  color: var(--text-color); /* METİN RENGİ BURADAN GELECEK */
+  transition: background-color 0.3s ease, color 0.3s ease; /* Yumuşak geçiş */
+}
+
+/* Navigasyon Stilleri */
+header { /* Header component'iniz için stil */
+  background-color: var(--card-background); /* Değişken kullanıldı */
+  color: var(--text-color); /* Değişken kullanıldı */
+  padding: 1rem 20px;
+  display: flex;
+  gap: 20px;
+  justify-content: space-between; /* Navbar'daki elementleri iki yana hizalar */
+  align-items: center;
+  box-shadow: 0 2px 5px var(--box-shadow-color); /* Değişken kullanıldı */
+  transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.8em;
+  color: var(--primary-color); /* Değişken kullanıldı */
+}
+
+header nav {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+nav a {
+  color: var(--text-color); /* Değişken kullanıldı */
+  text-decoration: none;
+  font-weight: bold;
+  padding: 0.5rem 1rem;
+  transition: background-color 0.3s ease;
+  border-radius: 4px;
+}
+
+nav a:hover {
+  background-color: var(--button-hover-secondary); /* Değişken kullanıldı */
+}
+
+/* Genel İçerik Alanı */
+.container {
+  max-width: 1600px;
+  margin: 20px auto;
+  padding: 0 20px;
+  background-color: var(--background-color); /* ANA İÇERİK ALANI DA ARKA PLANI ALACAK */
+  color: var(--text-color); /* Metin rengi */
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1, h2, h3 {
+  color: var(--text-color); /* Değişken kullanıldı */
+  margin-bottom: 1rem;
+}
+
+p {
+  margin-bottom: 0.5rem;
+  color: var(--text-color); /* Değişken kullanıldı */
+}
+
+/* Buton Stilleri (Artık genel stiller ve özel sınıflarla yöneteceğiz) */
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1em;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  /* Varsayılan buton rengi */
+  background-color: var(--primary-color);
+  color: white; /* Metin rengi her zaman beyaz kalabilir */
+}
+
+button:hover {
+  background-color: var(--button-hover-primary);
+}
+
+/* Özel Buton Sınıfları */
+.btn-primary {
+  background-color: var(--primary-color);
+  color: white;
+}
+.btn-primary:hover {
+  background-color: var(--button-hover-primary);
+}
+
+.btn-secondary {
+  background-color: var(--secondary-color);
+  color: white;
+}
+.btn-secondary:hover {
+  background-color: var(--button-hover-secondary);
+}
+
+.btn-danger {
+  background-color: var(--danger-color);
+  color: white;
+}
+.btn-danger:hover {
+  background-color: var(--button-hover-danger);
+}
+
+.btn-success {
+  background-color: var(--success-color);
+  color: white;
+}
+.btn-success:hover {
+  background-color: var(--button-hover-success);
+}
+
+
+/* Film Kartları (HomePage ve FavoritesPage için) */
+.film-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.film-card {
+  border: 1px solid var(--border-color); /* Değişken kullanıldı */
+  border-radius: 8px;
+  padding: 15px;
+  width: 250px;
+  text-align: center;
+  box-shadow: 0 4px 10px var(--box-shadow-color); /* Değişken kullanıldı */
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.3s ease;
+  background-color: var(--card-background); /* Değişken kullanıldı */
+  color: var(--text-color); /* Değişken kullanıldı */
+}
+
+.film-card:hover {
+  transform: translateY(-5px);
+}
+
+.film-card img {
+  width: 100%;
+  height: 330px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+.film-card h3 {
+  font-size: 1.1em;
+  margin-bottom: 5px;
+  height: 2.2em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: normal;
+  color: var(--text-color); /* Değişken kullanıldı */
+}
+
+.film-card p {
+  font-size: 0.9em;
+  color: var(--text-color); /* Değişken kullanıldı */
+  margin-bottom: 5px;
+}
+
+.film-card a {
+  text-decoration: none;
+  color: inherit; /* Üst elementten miras al */
+}
+
+/* Poster Yok Divi */
+.no-poster {
+  width: 100%;
+  height: 330px;
+  background-color: var(--secondary-color); /* Değişken kullanıldı */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  margin-bottom: 10px;
+  color: white; /* Metin rengi direkt beyaz */
+  font-size: 14px;
+  border: 1px dashed var(--border-color); /* Değişken kullanıldı */
+}
+
+
+/* Film Detay Sayfası Stilleri */
+.film-detail-container {
+  max-width: 1600px;
+  margin: 30px auto;
+  padding: 25px;
+  background-color: var(--card-background); /* Değişken kullanıldı */
+  border-radius: 10px;
+  box-shadow: 0 5px 15px var(--box-shadow-color); /* Değişken kullanıldı */
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.film-detail-poster {
+  flex: 0 0 300px;
+  max-width: 100%;
+}
+
+.film-detail-poster img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 4px 4px 12px var(--box-shadow-color); /* Değişken kullanıldı */
+}
+
+.film-detail-content {
+  flex: 1;
+  min-width: 300px;
+  color: var(--text-color); /* Değişken kullanıldı */
+}
+
+.film-detail-content h1 {
+  margin-top: 0;
+  font-size: 2.2em;
+  color: var(--primary-color); /* Değişken kullanıldı */
+}
+
+.film-detail-content p {
+  font-size: 1.1em;
+  margin-bottom: 10px;
+  color: var(--text-color); /* Değişken kullanıldı */
+}
+
+.film-detail-content strong {
+  color: var(--text-color); /* Değişken kullanıldı */
+}
+
+.detail-buttons {
+  margin-top: 20px;
+  display: flex; /* Butonların yan yana olması için */
+  gap: 10px; /* Butonlar arası boşluk */
+}
+
+
+/* Form Stilleri (AddEditFilmPage) */
+.form-container {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 25px;
+  background-color: var(--card-background); /* Değişken kullanıldı */
+  border: 1px solid var(--border-color); /* Değişken kullanıldı */
+  border-radius: 8px;
+  box-shadow: 0 2px 10px var(--box-shadow-color); /* Değişken kullanıldı */
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: var(--text-color); /* Değişken kullanıldı */
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--input-border); /* Değişken kullanıldı */
+  border-radius: 5px;
+  font-size: 1em;
+  background-color: var(--input-background); /* Değişken kullanıldı */
+  color: var(--text-color); /* Değişken kullanıldı */
+  transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.form-group textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.error-message {
+  color: var(--danger-color); /* Değişken kullanıldı */
+  font-size: 0.9em;
+  margin-top: 5px;
+}
+
+/* Fragman Konteyneri */
+.trailer-container {
+  margin-top: 30px;
+  margin-bottom: 20px;
+}
+
+.trailer-container h2 {
+  font-size: 1.8em;
+  margin-bottom: 15px;
+  border-bottom: 2px solid var(--border-color); /* Değişken kullanıldı */
+  padding-bottom: 10px;
+  color: var(--text-color); /* Değişken kullanıldı */
+}
+
+/* Responsive video gömme için */
+.video-responsive {
+  overflow: hidden;
+  padding-bottom: 56.25%; /* 16:9 en boy oranı (9 / 16 * 100) */
+  position: relative;
+  height: 0;
+}
+
+.video-responsive iframe {
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px var(--box-shadow-color); /* Değişken kullanıldı */
+}
+
+
+/* Yorumlar Bölümü */
+.comments-section {
+  margin-top: 40px;
+  border-top: 1px solid var(--border-color); /* Değişken kullanıldı */
+  padding-top: 20px;
+}
+
+.comments-section h2 {
+  font-size: 1.8em;
+  margin-bottom: 20px;
+  color: var(--text-color); /* Değişken kullanıldı */
+  text-align: center;
+}
+
+/* Yorum Formu */
+.comment-form {
+  background-color: var(--background-color); /* Değişken kullanıldı */
+  border: 1px solid var(--border-color); /* Değişken kullanıldı */
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 30px;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.comment-form h3 {
+  margin-top: 0;
+  font-size: 1.5em;
+  color: var(--text-color); /* Değişken kullanıldı */
+  margin-bottom: 15px;
+}
+
+.comment-form .form-group {
+  margin-bottom: 15px;
+}
+
+.comment-form label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: var(--text-color); /* Değişken kullanıldı */
+}
+
+.comment-form input[type="text"],
+.comment-form input[type="number"],
+.comment-form textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--input-border); /* Değişken kullanıldı */
+  border-radius: 5px;
+  font-size: 1em;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+  background-color: var(--input-background); /* Değişken kullanıldı */
+  color: var(--text-color); /* Değişken kullanıldı */
+}
+
+.comment-form textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Yorum gönder butonu için özel sınıf kullanacağız, genel buton stilini ezmeyelim */
+/* .comment-form button[type="submit"] bu kuralı kaldırıp yerine class ekleyeceğiz JSX'te */
+
+/* Yorum Listesi */
+.comment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.comment-card {
+  background-color: var(--card-background); /* Değişken kullanıldı */
+  border: 1px solid var(--border-color); /* Değişken kullanıldı */
+  border-radius: 8px;
+  padding: 15px;
+  box-shadow: 0 2px 8px var(--box-shadow-color); /* Değişken kullanıldı */
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  color: var(--text-color); /* Değişken kullanıldı */
+}
+
+.comment-card p {
+  margin-bottom: 8px;
+  line-height: 1.4;
+  color: var(--text-color); /* Değişken kullanıldı */
+}
+
+.comment-card p strong {
+  color: var(--primary-color); /* Değişken kullanıldı */
+}
+
+.comment-card .comment-date {
+  font-size: 0.85em;
+  color: var(--secondary-color); /* Değişken kullanıldı */
+  text-align: right;
+  margin-top: 10px;
+}
+
+/* Yorum sil butonu için özel sınıf kullanacağız */
+/* .comment-card button bu kuralı kaldırıp yerine class ekleyeceğiz JSX'te */
+
+
+/* Mobil uyumluluk için medya sorguları */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  header nav {
+    margin-top: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .container {
+    padding: 15px;
+  }
+
+  .film-list {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .film-card {
+    width: 160px;
+    padding: 10px;
+  }
+
+  .film-card img,
+  .no-poster {
+    height: 240px;
+  }
+
+  .film-detail-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .film-detail-poster {
+    flex: none;
+    width: 80%;
+  }
+
+  .film-detail-poster img,
+  .no-poster {
+    height: auto;
+    max-height: 400px;
+  }
+
+  .film-detail-content {
+    min-width: unset;
+    text-align: center;
+  }
+
+  .detail-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .detail-buttons button {
+    margin-right: 0;
+    width: 100%;
+  }
+
+  .form-container {
+    padding: 15px;
+    margin: 15px auto;
+  }
+
+  .comments-section {
+    padding: 15px;
+  }
+
+  .comment-form {
+    padding: 15px;
+  }
+
+  .comment-form button[type="submit"] {
+    width: 100%;
+  }
+
+  /* Fragman için mobil uyumluluk */
+  .trailer-container {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .film-card {
+    width: 140px;
+  }
+
+  .film-card img,
+  .no-poster {
+    height: 210px;
+  }
+}
