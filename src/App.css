@@ -1,8 +1,8 @@
 /* src/App.css */
 
 /*
-  CSS Değişkenleri (Varsayılan: Aydınlık Mod)
-  Bu kısım dosyanın en üstünde olmalıdır.
+  CSS Değişkenleri (Varsayılan: Aydınlık Mod)
+  Bu kısım dosyanın en üstünde olmalıdır.
 */
 :root {
   --background-color: #f4f7f6; /* Açık gri arkaplan */
@@ -22,8 +22,8 @@
 }
 
 /*
-  Karanlık Mod için CSS Değişkenleri
-  body.dark-mode sınıfı uygulandığında bu değişkenler geçersiz kılınır.
+  Karanlık Mod için CSS Değişkenleri
+  body.dark-mode sınıfı uygulandığında bu değişkenler geçersiz kılınır.
 */
 body.dark-mode {
   --background-color: #2c3e50; /* Koyu gri/mavi arkaplan */
@@ -87,7 +87,17 @@ header nav {
   align-items: center;
 }
 
-nav a {
+/* Navbar içerisinde ul ve li elementleri için stiller */
+.navbar-nav {
+    display: flex; /* İçindeki li elementlerini yan yana dizer */
+    list-style: none; /* Liste işaretlerini kaldırır */
+    margin: 0;
+    padding: 0;
+    gap: 20px; /* Liste öğeleri arasına boşluk verir */
+}
+
+nav a,
+.nav-link { /* nav a ve nav-link class'ları için ortak stil */
   color: var(--text-color); /* Değişken kullanıldı */
   text-decoration: none;
   font-weight: bold;
@@ -96,9 +106,19 @@ nav a {
   border-radius: 4px;
 }
 
-nav a:hover {
+nav a:hover,
+.nav-link:hover {
   background-color: var(--button-hover-secondary); /* Değişken kullanıldı */
 }
+
+/* Navbar markası için özel stil */
+.navbar-brand {
+    font-size: 1.8em; /* header h1 ile aynı boyutu koruyabilir */
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: bold;
+}
+
 
 /* Genel İçerik Alanı */
 .container {
@@ -297,7 +317,7 @@ button:hover {
 }
 
 
-/* Form Stilleri (AddEditFilmPage) */
+/* Form Stilleri (AddEditFilmPage ve LoginPage) */
 .form-container {
   max-width: 600px;
   margin: 20px auto;
@@ -495,7 +515,7 @@ button:hover {
   }
 
   .film-list {
-    grid-template-columns: 1fr;
+    /* grid-template-columns: 1fr; (Bu satır kaldırıldı, mobil film kartları için flex kullanılacak) */
     gap: 15px;
   }
 
@@ -576,3 +596,4 @@ button:hover {
     height: 210px;
   }
 }
+
