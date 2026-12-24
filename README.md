@@ -1,31 +1,10 @@
-# React + TypeScript + Vite
+# Kare25 · Film catalog
+Explore films, open a detail page and save favorites. The React client also includes profile, registration and film editing views.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Code tour
+- [Pages](src/pages) contain the browsing and editing flows.
+- [FavoritesContext](src/context/FavoritesContext.tsx) manages favorites independently of the theme.
+- [ProtectedRoute](src/components/ProtectedRoute.tsx) gates restricted views.
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/vite-plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+## Run locally
+With Node.js and npm, run `npm install` and `npm run dev` at the root. Open the Vite URL. Check the client’s API configuration before testing features that require remote data. Run `npm run build` to type-check and build the client.
